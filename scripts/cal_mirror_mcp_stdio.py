@@ -59,7 +59,13 @@ def _forward(url: str, ctx: ssl.SSLContext, raw_line: bytes, token: str | None) 
             if resp.status == 202:
                 return None
             body = resp.read().strip()
-            return body or None
+            if not body:
+                return None
+            try:
+                compact = json.dumps(json.loads(body.decode("utf-8")), separators=(",", ":")).encode("utf-8")
+                return compact
+            except Exception:
+                return b" ".join(body.splitlines())
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")[:300]
         if token:
