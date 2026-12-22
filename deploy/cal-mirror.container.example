@@ -1,0 +1,22 @@
+[Unit]
+Description=cal-mirror RFC 5545 calendar normalizer and read-only MCP server
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+ContainerName=cal-mirror
+Image=localhost/cal-mirror:latest
+UserNS=keep-id
+PublishPort=127.0.0.1:8755:8755
+Environment=CAL_MIRROR_CONFIG=/config/config.json
+EnvironmentFile=%h/.config/cal-mirror/secrets.env
+Volume=%h/.config/cal-mirror/config.json:/config/config.json:ro
+Volume=%h/services/cal-mirror/data:/data:rw
+
+[Service]
+Restart=on-failure
+TimeoutStartSec=60
+MemoryMax=256M
+
+[Install]
+WantedBy=default.target
