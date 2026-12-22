@@ -55,6 +55,15 @@ See [deploy/cal-mirror.container.example](deploy/cal-mirror.container.example) f
 | `POST /api/refresh` | Bearer | Trigger immediate upstream pull (`calendar`, `force=1`) |
 | `POST /mcp` | Bearer | Streamable HTTP JSON-RPC 2.0 MCP server (read-only tools) |
 
+## Stdio MCP Bridge
+
+For stdio-based MCP clients (Claude Code, Codex, Antigravity, OpenCode, etc.), install `scripts/cal_mirror_mcp_stdio.py` (stdlib-only Python 3):
+
+```sh
+install -m 0755 scripts/cal_mirror_mcp_stdio.py ~/.local/bin/cal-mirror-mcp
+cal-mirror-mcp --url https://cal.example.internal/mcp --ca-cert /path/to/ca.crt --token-file ~/.config/cal-mirror/token
+```
+
 ## Tests
 
 ```sh
